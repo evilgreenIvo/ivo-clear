@@ -1,0 +1,22 @@
+[package]
+name = "ivo-clear"
+version = "0.1.0"
+edition = "2024"
+description = "Limpa o lixo que se acumula no Windows de quem programa e edita vídeo"
+license = "GPL-3.0-only"
+repository = "https://github.com/evilgreenIvo/ivo-clear"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts"] }
+sysinfo = { version = "0.40.5", default-features = false, features = ["system", "disk"] }
+windows-sys = { version = "0.101.0", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "abort"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 1
